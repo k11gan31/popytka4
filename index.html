@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACKTHORN // Рассекреченный полевой архив</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101012'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23c59b47' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23efe9dc' font-family='sans-serif' font-weight='700' font-size='28' letter-spacing='1'%3EBT%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cover-locked">
+
+    <!-- Subtle film/paper grain overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- ================================================================
+         INTERACTIVE ARCHIVE COVER
+         ================================================================ -->
+    <section class="archive-cover" id="archive-cover" aria-label="Обложка архива">
+        <img class="cover-chevron-bg" src="https://i.ibb.co/ZzQJbYZM/image.png" alt="" onerror="this.style.display='none'">
+
+        <div class="cover-topbar">
+            <div>ФОНД СПЕЦОПЕРАЦИЙ // ДЕЛО № BT-2026-04</div>
+            <div class="cover-class-badge" id="cover-status-badge">ОГРАНИЧЕННЫЙ ДОСТУП</div>
+            <div>ГРИФ: СОВЕРШЕННО СЕКРЕТНО</div>
+        </div>
+
+        <div class="cover-center">
+            <div class="cover-eyebrow">ПОЛЕВОЙ МОНОГРАФИЧЕСКИЙ АРХИВ · РЕДАКЦИЯ I</div>
+            <h1 class="cover-title">BLACKTHORN</h1>
+            <p class="cover-subtitle">Рассекреченный полевой архив: хроника, личные дела отряда «Металл», схема связей и тактические спецификации</p>
+
+            <div class="cover-meta-strip">
+                <div class="cover-meta-cell">
+                    <div class="cover-meta-label">Объекты в деле</div>
+                    <div class="cover-meta-value">15 ДОСЬЕ / 5 ОРГ.</div>
+                </div>
+                <div class="cover-meta-cell">
+                    <div class="cover-meta-label">Текстовый корпус</div>
+                    <div class="cover-meta-value">4 ГЛАВЫ (ПОЛН.)</div>
+                </div>
+                <div class="cover-meta-cell">
+                    <div class="cover-meta-label">Основной комплекс</div>
+                    <div class="cover-meta-value">HK416D 10.4&quot;</div>
+                </div>
+                <div class="cover-meta-cell">
+                    <div class="cover-meta-label">Вектор охоты</div>
+                    <div class="cover-meta-value">DR. KRAVEN / БОО</div>
+                </div>
+            </div>
+
+            <div class="seal-stage">
+                <div class="declassified-stamp" id="declassified-stamp">РАССЕКРЕЧЕНО</div>
+                <button class="btn-unseal" id="btn-unseal" type="button">
+                    <span>РАССЕКРЕТИТЬ ДЕЛО</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+                <div class="cover-hint">Нажмите для снятия архивного грифа · Весь звук синтезируется локально</div>
+            </div>
+        </div>
+
+        <div class="cover-bottombar">
+            <div>УРОВЕНЬ ДОПУСКА: МЕТАЛЛ-01</div>
+            <div>СЕКТОР: ВАШИНГТОН · ШВЕЙЦАРИЯ · ТЕХАС · СИБИРЬ</div>
+            <div>АУТЕНТИФИКАЦИЯ: ПОЙНДЕКСТЕР Б.</div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         STICKY HEADER NAVIGATION
+         ================================================================ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button class="brand-btn" id="btn-open-cover" type="button" title="Вернуться к обложке архива">
+                <span class="brand-mark">BT</span>
+                <span class="brand-text">
+                    <span class="brand-name">BLACKTHORN</span>
+                    <span class="brand-case">АРХИВ · BT-04</span>
+                </span>
+            </button>
+
+            <nav class="main-nav" aria-label="Разделы архива">
+                <button class="nav-btn active" data-section="reader" type="button"><span class="nav-num">01</span>Хроника</button>
+                <button class="nav-btn" data-section="roster" type="button"><span class="nav-num">02</span>Отряд</button>
+                <button class="nav-btn" data-section="network" type="button"><span class="nav-num">03</span>Связи</button>
+                <button class="nav-btn" data-section="schematics" type="button"><span class="nav-num">04</span>Снаряжение</button>
+                <button class="nav-btn" data-section="timeline" type="button"><span class="nav-num">05</span>Хронология</button>
+            </nav>
+
+            <div class="header-controls">
+                <button class="icon-ctrl active" id="btn-sound-toggle" type="button" title="Включить или выключить тактильный звук">
+                    <span id="sound-icon" aria-hidden="true">🔊</span>
+                    <span class="ctrl-label" id="sound-label">Звук</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <main class="app-main">
+
+        <!-- SECTION 1: ХРОНИКА (LITERARY READER) -->
+        <section class="archive-section active" id="section-reader">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">РАЗДЕЛ 01 // ЛИТЕРАТУРНЫЙ КОРПУС</div>
+                    <h2 class="section-title">Хроника операций</h2>
+                    <p class="section-lead">Полные, несокращённые главы дела «Blackthorn» в хронологическом порядке событий.</p>
+                </div>
+                <div class="section-stamp" id="reader-active-stamp">ДЕЛО № 01 · АКТ I</div>
+            </div>
+
+            <div class="reader-layout">
+                <aside class="reader-sidebar">
+                    <div class="toc-box">
+                        <div class="toc-header">Оглавление (4 главы)</div>
+                        <div class="chapter-list" id="chapter-list"></div>
+                    </div>
+
+                    <div class="reader-tools-card">
+                        <div>
+                            <div class="tool-group-label">Режим чтения</div>
+                            <div class="segmented">
+                                <button class="seg-btn active" id="btn-theme-dark" type="button">Тёмный зал</button>
+                                <button class="seg-btn" id="btn-theme-paper" type="button">Бумага</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="tool-group-label">Размер шрифта</div>
+                            <div class="font-size-row">
+                                <button class="font-btn" data-font="font-sm" type="button">A−</button>
+                                <button class="font-btn active" data-font="font-md" type="button">A</button>
+                                <button class="font-btn" data-font="font-lg" type="button">A+</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-secondary-block" id="btn-toggle-redactions" type="button">
+                            Снять гриф с пометок
+                        </button>
+
+                        <div class="ambient-control-box">
+                            <div class="tool-group-label" style="display:flex;justify-content:space-between;align-items:center;">
+                                <span>Атмосфера главы</span>
+                                <span class="ambient-dot" id="ambient-dot"></span>
+                            </div>
+                            <button class="btn-secondary-block ambient-toggle-btn" id="btn-ambient-toggle" type="button">
+                                Включить звук главы
+                            </button>
+                            <div class="ambient-track-name" id="ambient-track-name">Люминесцентный свет</div>
+                            <div class="ambient-vol-row">
+                                <span class="ambient-vol-label">ГРОМК.</span>
+                                <input class="ambient-slider" id="ambient-volume" type="range" min="0" max="100" value="38" aria-label="Громкость фонового звука">
+                                <span class="ambient-vol-pct" id="ambient-vol-pct">38%</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <article class="reader-frame" id="reader-frame">
+                    <div class="reader-progress-track">
+                        <div class="reader-progress-fill" id="reader-progress-fill"></div>
+                    </div>
+
+                    <div class="reader-article-head">
+                        <div class="chapter-meta-bar">
+                            <span class="chapter-badge" id="chapter-badge">ГЛАВА 01 / 04</span>
+                            <span id="chapter-readtime">— мин чтения</span>
+                            <span id="chapter-wordcount">— слов</span>
+                        </div>
+                        <h3 class="chapter-heading" id="chapter-heading">Загрузка...</h3>
+                    </div>
+
+                    <div class="redacted-dossier-strip" id="redacted-strip"></div>
+
+                    <div class="chapter-body font-md" id="chapter-body"></div>
+
+                    <div class="reader-footer-nav">
+                        <button class="btn-chapter-nav" id="btn-prev-chapter" type="button">← Предыдущая глава</button>
+                        <button class="btn-chapter-nav" id="btn-next-chapter" type="button">Следующая глава →</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ОТРЯД И ПЕРСОНАЖИ -->
+        <section class="archive-section" id="section-roster">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">РАЗДЕЛ 02 // ЛИЧНЫЕ ДЕЛА И СТРУКТУРЫ</div>
+                    <h2 class="section-title">Отряд и персонажи</h2>
+                    <p class="section-lead">Все 15 карточек участников операции, руководства, целей и неизвестных субъектов, а также профили связанных организаций.</p>
+                </div>
+                <div class="section-stamp" id="roster-count-stamp">ПОКАЗАНО: 15 / 15</div>
+            </div>
+
+            <div class="roster-toolbar">
+                <div class="filter-tabs" id="faction-filters">
+                    <button class="filter-btn active" data-faction="all" type="button">Все (15)</button>
+                    <button class="filter-btn" data-faction="hq" type="button">Штаб (4)</button>
+                    <button class="filter-btn" data-faction="metal" type="button">Отряд «Металл» (5)</button>
+                    <button class="filter-btn" data-faction="air" type="button">Экипаж UH-60 (4)</button>
+                    <button class="filter-btn" data-faction="targets" type="button">Цели / Неизвестные (2)</button>
+                </div>
+
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input class="search-input" id="roster-search" type="search" placeholder="Поиск по позывному, имени, роли...">
+                </div>
+            </div>
+
+            <div class="dossier-grid" id="dossier-grid"></div>
+
+            <div class="orgs-block">
+                <div class="sub-heading-row">
+                    <h3 class="sub-heading">Организации и подразделения</h3>
+                    <div class="sub-meta">5 КЛЮЧЕВЫХ СТРУКТУР</div>
+                </div>
+                <div class="orgs-grid" id="orgs-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: СХЕМА СВЯЗЕЙ (2D INTERACTIVE SVG) -->
+        <section class="archive-section" id="section-network">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">РАЗДЕЛ 03 // ТОПОЛОГИЯ ОТНОШЕНИЙ (2D SVG)</div>
+                    <h2 class="section-title">Схема связей</h2>
+                    <p class="section-lead">Перетаскивайте карточки, панорамируйте поле и масштабируйте колёсиком мыши. Клик по узлу открывает личное дело.</p>
+                </div>
+                <div class="section-stamp">15 УЗЛОВ · 23 СВЯЗИ</div>
+            </div>
+
+            <div class="network-toolbar">
+                <div class="legend-pills" id="network-legend">
+                    <button class="legend-pill active" data-net-group="all" style="--pill-color:#c59b47" type="button"><span class="legend-swatch"></span>Все группы</button>
+                    <button class="legend-pill" data-net-group="hq" style="--pill-color:#c59b47" type="button"><span class="legend-swatch"></span>Штаб</button>
+                    <button class="legend-pill" data-net-group="metal" style="--pill-color:#6e87b2" type="button"><span class="legend-swatch"></span>Отряд «Металл»</button>
+                    <button class="legend-pill" data-net-group="air" style="--pill-color:#879873" type="button"><span class="legend-swatch"></span>Экипаж UH-60</button>
+                    <button class="legend-pill" data-net-group="targets" style="--pill-color:#c92a2a" type="button"><span class="legend-swatch"></span>Цели / Неизвестные</button>
+                </div>
+
+                <div class="net-zoom-bar">
+                    <button class="net-zoom-btn" id="net-zoom-out" type="button" title="Уменьшить">−</button>
+                    <button class="net-zoom-btn" id="net-zoom-reset" type="button" title="Сбросить вид">100%</button>
+                    <button class="net-zoom-btn" id="net-zoom-in" type="button" title="Увеличить">+</button>
+                </div>
+            </div>
+
+            <div class="network-viewport" id="network-viewport">
+                <svg class="network-svg" id="network-svg" viewBox="0 0 1320 760" preserveAspectRatio="xMidYMid meet">
+                    <g id="network-root">
+                        <g id="network-edges"></g>
+                        <g id="network-nodes"></g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="network-status-bar">
+                <span id="network-hint">Наведите на узел, чтобы подсветить связи · Кликните для открытия досье</span>
+                <span id="network-zoom-readout">МАСШТАБ: 100%</span>
+            </div>
+        </section>
+
+        <!-- SECTION 4: СНАРЯЖЕНИЕ И HK416D -->
+        <section class="archive-section" id="section-schematics">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">РАЗДЕЛ 04 // ТАКТИЧЕСКИЕ ЛИСТЫ</div>
+                    <h2 class="section-title">Снаряжение и HK416D</h2>
+                    <p class="section-lead">Интерактивные схемы экипировки оперативника и карабина HK416D с переключением режима отображения и выносными линиями.</p>
+                </div>
+                <div class="section-stamp">ЛИСТ I · ЛИСТ II</div>
+            </div>
+
+            <div class="schematic-controls">
+                <div class="plate-switcher" id="plate-switcher">
+                    <button class="plate-btn active" data-plate="both" type="button">Оба листа</button>
+                    <button class="plate-btn" data-plate="operative" type="button">Оперативник</button>
+                    <button class="plate-btn" data-plate="hk416d" type="button">HK416D</button>
+                </div>
+
+                <div class="filter-mode-group">
+                    <span class="filter-mode-label">Тон схемы:</span>
+                    <div class="plate-switcher" id="visual-mode-switcher">
+                        <button class="plate-btn active" data-vmode="archive" type="button">Архив</button>
+                        <button class="plate-btn" data-vmode="blueprint" type="button">Синька</button>
+                        <button class="plate-btn" data-vmode="invert" type="button">Инверсия</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plates-grid" id="plates-grid">
+                <!-- PLATE I: OPERATIVE -->
+                <div class="schematic-plate" id="plate-operative">
+                    <div class="plate-visual-side">
+                        <div class="plate-head-meta">
+                            <span>ЛИСТ I // ЭКИПИРОВКА ОПЕРАТИВНИКА</span>
+                            <span>7 УЗЛОВ</span>
+                        </div>
+                        <div class="plate-canvas-wrap mode-archive" id="wrap-operative">
+                            <img src="assets/operative.jpg" alt="Схема экипировки оперативника Blackthorn">
+                            <svg class="leader-svg" id="leader-operative" aria-hidden="true"></svg>
+                            <div class="pins-layer" id="pins-operative"></div>
+                        </div>
+                    </div>
+
+                    <div class="plate-info-side">
+                        <div class="plate-title-box">
+                            <div class="plate-code">СПЕЦИФИКАЦИЯ BT-EQ-01</div>
+                            <div class="plate-title">Комплект оперативника</div>
+                        </div>
+                        <div class="active-spec-card" id="spec-card-operative"></div>
+                        <div class="spec-index-list" id="spec-list-operative"></div>
+                    </div>
+                </div>
+
+                <!-- PLATE II: HK416D -->
+                <div class="schematic-plate" id="plate-hk416d">
+                    <div class="plate-visual-side">
+                        <div class="plate-head-meta">
+                            <span>ЛИСТ II // КАРАБИН HK416D (10.4&quot;)</span>
+                            <span>8 УЗЛОВ</span>
+                        </div>
+                        <div class="plate-canvas-wrap mode-archive" id="wrap-hk416d">
+                            <img src="assets/hk416d.jpg" alt="Схема карабина HK416D">
+                            <svg class="leader-svg" id="leader-hk416d" aria-hidden="true"></svg>
+                            <div class="pins-layer" id="pins-hk416d"></div>
+                        </div>
+                    </div>
+
+                    <div class="plate-info-side">
+                        <div class="plate-title-box">
+                            <div class="plate-code">СПЕЦИФИКАЦИЯ BT-WP-416</div>
+                            <div class="plate-title">HK416D · 5.56×45 мм</div>
+                        </div>
+                        <div class="active-spec-card" id="spec-card-hk416d"></div>
+                        <div class="spec-index-list" id="spec-list-hk416d"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ХРОНОЛОГИЯ ОПЕРАЦИЙ -->
+        <section class="archive-section" id="section-timeline">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">РАЗДЕЛ 05 // ГЕОГРАФИЯ И ЭТАПЫ</div>
+                    <h2 class="section-title">Хронология операций</h2>
+                    <p class="section-lead">Последовательность ключевых событий: от Раккун-Сити и секретной лаборатории до вылета отряда «Металл» в Сибирь.</p>
+                </div>
+                <div class="section-stamp">7 ЭТАПОВ</div>
+            </div>
+
+            <div class="timeline-track" id="timeline-track"></div>
+            <div class="timeline-detail-card" id="timeline-detail-card"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>BLACKTHORN // ПОЛЕВОЙ АРХИВ BT-2026-04</span>
+            <span>ОТСУТСТВИЕ 3D-СЦЕН · ЧИСТАЯ 2D-МОНОГРАФИЯ</span>
+            <span>ГОТОВО ДЛЯ GITHUB PAGES</span>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SLIDE-OVER CASE FILE DRAWER
+         ================================================================ -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="case-drawer" id="case-drawer" aria-hidden="true">
+        <div class="drawer-top">
+            <span id="drawer-case-no">ЛИЧНОЕ ДЕЛО</span>
+            <button class="drawer-close" id="drawer-close" type="button">✕ ЗАКРЫТЬ</button>
+        </div>
+        <div class="drawer-scroll" id="drawer-body"></div>
+    </aside>
+
+    <!-- ================================================================
+         CHEVRON ZOOM LIGHTBOX
+         ================================================================ -->
+    <div class="lightbox-overlay" id="lightbox-overlay">
+        <div class="lightbox-box">
+            <button class="drawer-close" id="lightbox-close" type="button" style="position:absolute;top:12px;right:12px;">✕</button>
+            <div class="lightbox-title">ОФИЦИАЛЬНЫЙ ШЕВРОН BLACKTHORN PMC</div>
+            <img id="lightbox-img" src="" alt="Шеврон Blackthorn PMC">
+        </div>
+    </div>
+
+        <!-- Ambient Audio Tracks (clean ASCII filenames in assets/) -->
+    <audio id="audio-act1" src="assets/act1-fluorescent.mp3" loop preload="metadata"></audio>
+    <audio id="audio-act2" src="assets/act2-rain.mp3" loop preload="metadata"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
